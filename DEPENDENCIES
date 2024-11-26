@@ -1,0 +1,9 @@
+basename
+ffmpeg
+mkdir
+printf
+rmdir
+sed
+sh
+test
+unlink
