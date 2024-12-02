@@ -8,16 +8,10 @@ usage () {
 	exit 1
 }
 
-while test "${1::1}" = '-'; do
-	if test "${1}" = '--'; then
-		shift
-		break
-	elif test "${1}" = '-'; then
-		break
-	else
-		usage
-	fi
+while getopts '' flag; do
+	usage
 done
+shift $(( ${OPTIND} - 1 ))
 
 if test ! $# = 1; then
 	usage

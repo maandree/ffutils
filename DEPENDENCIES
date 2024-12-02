@@ -6,4 +6,5 @@ rmdir
 sed
 sh
 test
+tr
 unlink
