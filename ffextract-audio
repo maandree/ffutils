@@ -73,7 +73,7 @@ fi
 recursive () {
 	for in_file in "${1}/"*; do
 		out_file="$2/$(basename -- "${in_file}")"
-		if test -d "$f"; then
+		if test -d "${in_file}"; then
 			mkdir -p -- "${out_file}"
 			recursive "${in_file}" "${out_file}"
 		else
