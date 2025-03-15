@@ -46,8 +46,12 @@ else
 	out_file="$(removeext "${in_file}").png"
 fi
 
+if test ! "${in_file}" = -; then
+	in_file="file:${in_file}"
+fi
+
 if test "${out_file}" = -; then
 	exec ffmpeg -i "${in_file}" -ss "${ss}" -update 1 -frames:v 1 -c:v png -f image2pipe -
 else
-	exec ffmpeg -i "${in_file}" -ss "${ss}" -update 1 -frames:v 1 ${ffmpeg_flag_y} -- "${out_file}"
+	exec ffmpeg -i "${in_file}" -ss "${ss}" -update 1 -frames:v 1 ${ffmpeg_flag_y} -- file:"${out_file}"
 fi
