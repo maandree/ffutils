@@ -53,12 +53,20 @@ else
 	fi
 fi
 
-getext () {
+getaudioformat () {
 	probed_file="$1"
 	if test ! "${probed_file}" = -; then
 		probed_file="file:${probed_file}"
 	fi
 	ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=noprint_wrappers=1:nokey=1 -- "${probed_file}"
+}
+
+getext () {
+	ext="$(getaudioformat "$@")"
+	if test "${ext}" = "vorbis"; then
+		ext="ogg"
+	fi
+	printf '%s\n' "${ext}"
 }
 
 removeext () {
