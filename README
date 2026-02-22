@@ -12,7 +12,7 @@ DESCRIPTION
 		Create an image file from a video file.
 
 	ffget-audio-extension(1)
-		Get appropriate filename suffix for a audio
+		Get appropriate filename suffix for an audio
 		track in a video file.
 
 	ffuse-frame(1)
